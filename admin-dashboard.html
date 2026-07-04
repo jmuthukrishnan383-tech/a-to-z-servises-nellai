@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Montserrat', sans-serif;
+    margin:0;
+    background:#f4f7fb;
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(135deg,#facc15,#fbbf24);
+    padding:20px;
+    text-align:center;
+    font-size:22px;
+    font-weight:800;
+}
+
+/* CONTAINER */
+.container{
+    padding:20px;
+}
+
+/* TABLE WRAPPER (IMPORTANT FOR MOBILE) */
+.table-wrapper{
+    width:100%;
+    overflow-x:auto;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    min-width:900px;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th, td{
+    padding:14px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+    font-size:14px;
+}
+
+th{
+    background:#111;
+    color:white;
+}
+
+/* ACTION BUTTON */
+.action-btn{
+    padding:6px 10px;
+    border:none;
+    background:#111;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:12px;
+}
+
+/* MENU */
+.menu{
+    display:none;
+    margin-top:8px;
+}
+
+/* STATUS BUTTONS */
+.status-btn{
+    border:none;
+    padding:6px 10px;
+    margin:2px;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:12px;
+    font-weight:600;
+}
+
+.new{ background:#3b82f6; color:white; }
+.pending{ background:#facc15; color:black; }
+.completed{ background:#22c55e; color:white; }
+.delete{ background:#ef4444; color:white; }
+
+/* STATUS LABEL */
+.status{
+    padding:5px 10px;
+    border-radius:15px;
+    font-size:12px;
+    color:white;
+    display:inline-block;
+}
+
+.status.New{ background:#3b82f6; }
+.status.Pending{ background:#facc15; color:#111; }
+.status.Completed{ background:#22c55e; }
+
+/* EMPTY */
+.empty{
+    text-align:center;
+    padding:20px;
+    color:#777;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width:768px){
+
+    .header{
+        font-size:18px;
+        padding:15px;
+    }
+
+    th, td{
+        font-size:12px;
+        padding:10px;
+    }
+
+    .action-btn{
+        font-size:11px;
+        padding:5px 8px;
+    }
+}
+
+@media (max-width:480px){
+
+    .container{
+        padding:10px;
+    }
+
+    .header{
+        font-size:16px;
+    }
+
+    table{
+        min-width:800px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    Admin Dashboard - Bookings Management
+</div>
+
+<div class="container">
+
+<div class="table-wrapper">
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Service</th>
+            <th>Date & Time</th>
+            <th>Issue</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="tableBody"></tbody>
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+// LOAD DATA
+function loadBookings(){
+
+    let data = JSON.parse(localStorage.getItem("bookings")) || [];
+    let table = document.getElementById("tableBody");
+
+    table.innerHTML = "";
+
+    if(data.length === 0){
+        table.innerHTML = `
+        <tr>
+            <td colspan="7" class="empty">No Bookings Yet</td>
+        </tr>`;
+        return;
+    }
+
+    data.forEach((b, index) => {
+
+        table.innerHTML += `
+        <tr>
+            <td>${b.name}</td>
+            <td>${b.phone}</td>
+            <td>${b.service}</td>
+            <td>${b.datetime}</td>
+            <td>${b.issue}</td>
+
+            <td>
+                <span class="status ${b.status}">
+                    ${b.status}
+                </span>
+            </td>
+
+            <td>
+                <button class="action-btn" onclick="toggleMenu(${index})">
+                    Action ▾
+                </button>
+
+                <div class="menu" id="menu-${index}">
+                    <button class="status-btn new" onclick="updateStatus(${index}, 'New')">New</button>
+                    <button class="status-btn pending" onclick="updateStatus(${index}, 'Pending')">Pending</button>
+                    <button class="status-btn completed" onclick="updateStatus(${index}, 'Completed')">Completed</button>
+                    <button class="status-btn delete" onclick="deleteBooking(${index})">Delete</button>
+                </div>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+// TOGGLE MENU
+function toggleMenu(index){
+
+    let allMenus = document.querySelectorAll(".menu");
+
+    allMenus.forEach(m => {
+        if(m.id !== "menu-" + index){
+            m.style.display = "none";
+        }
+    });
+
+    let menu = document.getElementById("menu-" + index);
+
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// UPDATE STATUS
+function updateStatus(index, status){
+
+    let data = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    data[index].status = status;
+
+    localStorage.setItem("bookings", JSON.stringify(data));
+
+    loadBookings();
+}
+
+// DELETE
+function deleteBooking(index){
+
+    let data = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    data.splice(index, 1);
+
+    localStorage.setItem("bookings", JSON.stringify(data));
+
+    loadBookings();
+}
+
+window.onload = loadBookings;
+
+</script>
+
+</body>
+</html>

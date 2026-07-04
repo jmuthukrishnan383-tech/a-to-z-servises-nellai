@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A to Z Services</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#eef2f7;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#111827;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 25px;
+    flex-wrap:wrap;
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    color:#facc15;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.nav-links{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+}
+
+.nav-links a:hover{
+    color:#facc15;
+}
+
+/* SECTION */
+section{
+    padding:60px 20px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+/* GRID */
+.container{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:20px;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-radius:15px;
+    padding:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card img{
+    width:60px;
+    margin-bottom:10px;
+}
+
+.title{
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.features{
+    text-align:left;
+    font-size:13px;
+    background:#f9fafb;
+    padding:10px;
+    border-radius:10px;
+    line-height:1.6;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:12px;
+    background:#facc15;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ffcc00;
+}
+
+/* DIVIDER */
+.divider{
+    width:85%;
+    height:3px;
+    margin:50px auto;
+    background:linear-gradient(90deg,#facc15,#111827,#facc15);
+}
+
+/* ABOUT */
+.about-box{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+    line-height:1.8;
+}
+
+/* TABLET */
+@media (max-width:1024px){
+    .container{
+        grid-template-columns:repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+@media (max-width:768px){
+    .container{
+        grid-template-columns:repeat(2, 1fr);
+    }
+
+    .navbar{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width:480px){
+    .container{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">A to Z Services</div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<section id="home">
+<h2>Our 13 Premium Services</h2>
+
+<div class="container">
+
+<!-- 1 -->
+<div class="card">
+<img src="e.jpeg">
+<div class="title">Electrician</div>
+<div class="features">✔ Wiring ⚡<br>✔ Repair 🔌<br>✔ Installation 🧰</div>
+<button onclick="bookService('Electrician')">Book Now</button>
+</div>
+
+<!-- 2 -->
+<div class="card">
+<img src="p.jpeg">
+<div class="title">Plumber</div>
+<div class="features">✔ Pipe fix 🚰<br>✔ Leakage 🔧<br>✔ Bathroom 🚿</div>
+<button onclick="bookService('Plumber')">Book Now</button>
+</div>
+
+<!-- 3 -->
+<div class="card">
+<img src="hs.jpeg">
+<div class="title">House Shifting</div>
+<div class="features">✔ Packing 📦<br>✔ Moving 🚛<br>✔ Safe 🛡</div>
+<button onclick="bookService('House Shifting')">Book Now</button>
+</div>
+
+<!-- 4 -->
+<div class="card">
+<img src="ac.jpeg">
+<div class="title">Acting Driver</div>
+<div class="features">✔ Verified 👨‍✈️<br>✔ Trips 🚗<br>✔ Safe 🛣</div>
+<button onclick="bookService('Acting Driver')">Book Now</button>
+</div>
+
+<!-- 5 -->
+<div class="card">
+<img src="rc.png">
+<div class="title">Rental Vehicle</div>
+<div class="features">✔ Bike/Car 🏍🚗<br>✔ Hourly ⏱<br>✔ Budget 💸</div>
+<button onclick="bookService('Rental Vehicle')">Book Now</button>
+</div>
+
+<!-- 6 -->
+<div class="card">
+<img src="cwd.jpeg">
+<div class="title">Vehicle With Driver</div>
+<div class="features">✔ Trips 🛣<br>✔ Comfort 🪑<br>✔ 24/7 🔥</div>
+<button onclick="bookService('Vehicle With Driver')">Book Now</button>
+</div>
+
+<!-- 7 -->
+<div class="card">
+<img src="bwm.jpeg">
+<div class="title">Two Wheeler Mechanic</div>
+<div class="features">✔ Repair 🏍<br>✔ Oil 🛢<br>✔ Brake 🛑</div>
+<button onclick="bookService('Two Wheeler Mechanic')">Book Now</button>
+</div>
+
+<!-- 8 -->
+<div class="card">
+<img src="cwm.jpeg">
+<div class="title">Four Wheeler Mechanic</div>
+<div class="features">✔ Car 🚗<br>✔ Battery 🔋<br>✔ Engine 🔧</div>
+<button onclick="bookService('Four Wheeler Mechanic')">Book Now</button>
+</div>
+
+<!-- 9 -->
+<div class="card">
+<img src="s.png">
+<div class="title">SIM Service</div>
+<div class="features">✔ Activation 📱<br>✔ Replace 🔄<br>✔ Fast ⚡</div>
+<button onclick="bookService('SIM Service')">Book Now</button>
+</div>
+
+<!-- 10 -->
+<div class="card">
+<img src="cw.png">
+<div class="title">Car & Bike Wash</div>
+<div class="features">✔ Wash 🚿<br>✔ Shine ✨<br>✔ Doorstep 🏠</div>
+<button onclick="bookService('Car & Bike Wash')">Book Now</button>
+</div>
+
+<!-- 11 -->
+<div class="card">
+<img src="f.png">
+<div class="title">FASTag Service</div>
+<div class="features">✔ Apply 💳<br>✔ Recharge 🔄<br>✔ Toll 🛣</div>
+<button onclick="bookService('FASTag Service')">Book Now</button>
+</div>
+
+<!-- 12 -->
+<div class="card">
+<img src="h.png">
+<div class="title">Home Interior</div>
+<div class="features">✔ Design 🏠<br>✔ Cupboard 🪵<br>✔ Modern 🎨</div>
+<button onclick="bookService('Home Interior')">Book Now</button>
+</div>
+
+<!-- 13 -->
+<div class="card">
+<img src="m.png">
+<div class="title">Mobile Service</div>
+<div class="features">✔ Repair 📱<br>✔ Buy/Sell 💰<br>✔ Accessories 🎧</div>
+<button onclick="bookService('Mobile Service')">Book Now</button>
+</div>
+
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Us</h2>
+<div class="about-box">
+A to Z Services is your trusted partner for all home and vehicle needs 🏠🚗
+We provide fast and reliable doorstep services across all areas ⚡
+Our mission is to make daily life easier for every customer 😊
+We connect skilled professionals with customers in one platform 👨‍🔧
+Electricians are available for wiring and repair services ⚡🔌
+Plumbers help fix leaks, pipes, and water issues 🚰🔧
+We offer safe and secure house shifting services 📦🚛
+Experienced drivers are available for daily and long trips 🚗
+Rental vehicles are provided for both bikes and cars 🏍️🚙
+Vehicle with driver service ensures comfortable travel 🛣️
+Two wheeler mechanics handle all bike repairs 🏍️🛠️
+Four wheeler mechanics provide complete car service 🚗🔧
+SIM card services include activation and replacement 📱
+FASTag services help with smooth toll payments 🛣️💳
+Car and bike washing is available at your doorstep 🚿🚗
+Home interior services improve your living space beautifully 🏠🎨
+Mobile services include repair, sales, and accessories 📱🔧
+We focus on affordable pricing for all services 💰
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact</h2>
+<div class="about-box">
+📞 +91 8124906869<br>
+📧 serviceatoz72@gmail.com<br>
+📍 Tamil Nadu, India
+</div>
+</section>
+
+<script>
+function bookService(service){
+    window.location.href = "book.html?service=" + encodeURIComponent(service);
+}
+</script>
+
+</body>
+</html>

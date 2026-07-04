@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login System</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial;
+    height:100vh;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffffff;
+}
+
+/* MAIN BOX */
+.box{
+    width:90%;
+    max-width:380px;
+    background:#fff9db;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.10);
+    text-align:center;
+    border:1px solid #fde68a;
+}
+
+/* TITLE */
+h2{
+    color:#1e3a8a;
+    font-size:22px;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    font-size:14px;
+    outline:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:10px;
+    font-size:15px;
+    background:#fbbf24;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+}
+
+/* POPUP */
+.popup{
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    display: none;
+    color: white;
+    max-width:90%;
+    text-align:center;
+}
+
+.success{ background:#22c55e; }
+.error{ background:#ef4444; }
+
+/* SWITCH TEXT */
+.small-link{
+    margin-top:12px;
+    font-size:13px;
+}
+
+.small-link span{
+    color:#d97706;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* HIDE CONFIRM INITIALLY */
+#confirmPassword{
+    display:none;
+}
+
+/* 📱 MOBILE FIX */
+@media (max-width: 480px){
+
+    .box{
+        padding:20px;
+        border-radius:14px;
+    }
+
+    h2{
+        font-size:20px;
+    }
+
+    input{
+        padding:11px;
+        font-size:13px;
+    }
+
+    button{
+        padding:11px;
+        font-size:14px;
+    }
+
+    .popup{
+        font-size:12px;
+        padding:10px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2 id="title">Login Page</h2>
+
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+
+    <button id="mainBtn" onclick="login()">Login</button>
+
+    <div class="small-link" id="switchText">
+        Don’t have an account?
+        <span onclick="toggleMode()">Create Account</span>
+    </div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup"></div>
+
+<script>
+
+let isSignup = false;
+
+/* POPUP */
+function showPopup(text, type){
+
+    let popup = document.getElementById("popup");
+
+    popup.innerText = text;
+    popup.className = "popup " + type;
+    popup.style.display = "block";
+
+    setTimeout(()=>{
+        popup.style.display = "none";
+    },2000);
+}
+
+/* PASSWORD CHECK */
+function isStrongPassword(pass){
+    return /[A-Z]/.test(pass) &&
+           /[a-z]/.test(pass) &&
+           /[0-9]/.test(pass) &&
+           /[!@#$%^&*(),.?":{}|<>]/.test(pass);
+}
+
+/* SWITCH MODE */
+function toggleMode(){
+
+    isSignup = !isSignup;
+
+    let title = document.getElementById("title");
+    let btn = document.getElementById("mainBtn");
+    let confirm = document.getElementById("confirmPassword");
+    let switchText = document.getElementById("switchText");
+
+    if(isSignup){
+        title.innerText = "Create Account";
+        btn.innerText = "Sign Up";
+        btn.onclick = signup;
+        confirm.style.display = "block";
+
+        switchText.innerHTML = `Already have an account? <span onclick="toggleMode()">Login</span>`;
+    } else {
+        title.innerText = "Login Page";
+        btn.innerText = "Login";
+        btn.onclick = login;
+        confirm.style.display = "none";
+
+        switchText.innerHTML = `Don’t have an account? <span onclick="toggleMode()">Create Account</span>`;
+    }
+}
+
+/* SIGNUP */
+function signup(){
+
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    if(email === "" || pass === "" || confirm === ""){
+        showPopup("⚠ Fill all fields", "error");
+        return;
+    }
+
+    if(pass !== confirm){
+        showPopup("❌ Password not matching", "error");
+        return;
+    }
+
+    if(!isStrongPassword(pass)){
+        showPopup("❌ Use Strong Password", "error");
+        return;
+    }
+
+    localStorage.setItem("email", email);
+    localStorage.setItem("pass", pass);
+
+    showPopup("✔ Account Created", "success");
+
+    setTimeout(()=>{
+        window.location.href = "customer-dashboard.html";
+    },2000);
+}
+
+/* LOGIN */
+function login(){
+
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+
+    let savedEmail = localStorage.getItem("email");
+    let savedPass = localStorage.getItem("pass");
+
+    if(email === "" || pass === ""){
+        showPopup("⚠ Enter email & password", "error");
+        return;
+    }
+
+    if(email === savedEmail && pass === savedPass){
+        showPopup("✔ Login Successful", "success");
+
+        setTimeout(()=>{
+            window.location.href = "customer-dashboard.html";
+        },2000);
+
+    } else {
+        showPopup("❌ Create account first", "error");
+    }
+}
+
+</script>
+
+</body>
+</html>

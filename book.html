@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Booking System</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', Arial;
+    background: linear-gradient(135deg, #dbeafe, #f0f9ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:15px;
+}
+
+/* CARD */
+.box{
+    width:520px;
+    max-width:100%;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    padding:30px;
+    border-radius:26px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.12);
+}
+
+/* TITLE */
+h2{
+    text-align:center;
+    color:#0f172a;
+    margin-bottom:20px;
+    font-size:22px;
+}
+
+/* INPUTS */
+input, select, textarea{
+    width:100%;
+    height:48px;
+    margin:10px 0;
+    padding:10px 14px;
+    border-radius:14px;
+    border:1px solid #e5e7eb;
+    background:#f8fbff;
+    font-size:14px;
+    box-sizing:border-box;
+}
+
+textarea{
+    height:90px;
+    resize:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    height:50px;
+    margin-top:10px;
+    border:none;
+    border-radius:14px;
+    font-size:15px;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+}
+
+button:hover{
+    opacity:0.95;
+}
+
+/* POPUP */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.45);
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+.modal-content{
+    width:360px;
+    max-width:100%;
+    background:white;
+    padding:22px;
+    border-radius:20px;
+}
+
+.close{
+    float:right;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width:768px){
+
+    .box{
+        padding:20px;
+        border-radius:18px;
+    }
+
+    h2{
+        font-size:20px;
+    }
+
+    button{
+        height:48px;
+        font-size:14px;
+    }
+}
+
+@media (max-width:480px){
+
+    body{
+        padding:10px;
+    }
+
+    .box{
+        padding:15px;
+    }
+
+    input, select, textarea{
+        height:44px;
+        font-size:13px;
+    }
+
+    textarea{
+        height:80px;
+    }
+
+    .modal-content{
+        width:95%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🛠 Smart Service Booking</h2>
+
+<input type="text" id="name" placeholder="👤 Full Name">
+<input type="tel" id="phone" placeholder="📞 Phone Number">
+<textarea id="address" placeholder="🏠 Address"></textarea>
+
+<select id="service" onchange="checkService()">
+    <option value="">-- Select Service --</option>
+    <option>Electrician</option>
+    <option>Plumber</option>
+    <option>Carpenter</option>
+    <option>Painter</option>
+    <option>AC Repair</option>
+    <option>Home Cleaning</option>
+
+    <option value="CarBikeWash">Car & Bike Wash</option>
+    <option>Bike Mechanic</option>
+    <option>Car Mechanic</option>
+
+    <option value="Mobile">Mobile Service</option>
+    <option value="SIM">SIM Service</option>
+
+    <option>Fastag Service</option>
+    <option value="HomeInterior">Home Interior Service</option>
+</select>
+
+<select id="simBox" style="display:none;">
+    <option>Jio</option>
+    <option>Airtel</option>
+    <option>Vi</option>
+</select>
+
+<select id="carBikeBox" style="display:none;">
+    <option>Car Wash</option>
+    <option>Bike Wash</option>
+</select>
+
+<select id="homeBox" style="display:none;">
+    <option>Cupboard Work</option>
+    <option>PVC Door</option>
+    <option>Other Interior Work</option>
+</select>
+
+<select id="mobileBox" style="display:none;">
+    <option>Sell Old Mobile</option>
+    <option>Service Mobile</option>
+    <option>Buy Second Hand Mobile</option>
+</select>
+
+<button onclick="openModal()">📅 Select Date & Time</button>
+<input type="text" id="showDateTime" readonly>
+
+<textarea id="issue" placeholder="📝 Describe your issue"></textarea>
+
+<button onclick="book()">📲 Confirm Booking</button>
+
+</div>
+
+<!-- POPUP -->
+<div class="modal" id="modal">
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">✖</span>
+
+<h3>📅 Select Date & Time</h3>
+
+<input type="date" id="date">
+
+<select id="time">
+    <option>09:00 AM - 11:00 AM</option>
+    <option>11:00 AM - 01:00 PM</option>
+    <option>01:00 PM - 03:00 PM</option>
+    <option>03:00 PM - 05:00 PM</option>
+    <option>05:00 PM - 07:00 PM</option>
+</select>
+
+<button onclick="setDateTime()">✔ Confirm</button>
+
+</div>
+</div>
+
+<script>
+function checkService(){
+    document.getElementById("simBox").style.display="none";
+    document.getElementById("carBikeBox").style.display="none";
+    document.getElementById("homeBox").style.display="none";
+    document.getElementById("mobileBox").style.display="none";
+
+    let s = document.getElementById("service").value;
+
+    if(s==="SIM") document.getElementById("simBox").style.display="block";
+    if(s==="CarBikeWash") document.getElementById("carBikeBox").style.display="block";
+    if(s==="HomeInterior") document.getElementById("homeBox").style.display="block";
+    if(s==="Mobile") document.getElementById("mobileBox").style.display="block";
+}
+
+function openModal(){
+    document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+function setDateTime(){
+    let d=document.getElementById("date").value;
+    let t=document.getElementById("time").value;
+
+    if(d=="" || t==""){
+        alert("Select date & time");
+        return;
+    }
+
+    document.getElementById("showDateTime").value = d + " | " + t;
+    closeModal();
+}
+
+function book(){
+
+    let name=document.getElementById("name").value;
+    let phone=document.getElementById("phone").value;
+    let address=document.getElementById("address").value;
+    let service=document.getElementById("service").value;
+    let dt=document.getElementById("showDateTime").value;
+    let issue=document.getElementById("issue").value;
+
+    if(name==""||phone==""||address==""||service==""||dt==""){
+        alert("Fill all fields");
+        return;
+    }
+
+    let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    bookings.push({
+        name,
+        phone,
+        address,
+        service,
+        datetime: dt,
+        issue,
+        status: "New"
+    });
+
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+
+    let msg =
+`🛠 NEW BOOKING
+
+👤 ${name}
+📞 ${phone}
+🏠 ${address}
+🧰 ${service}
+📅 ${dt}
+📝 ${issue}`;
+
+    window.open("https://wa.me/8124906869?text="+encodeURIComponent(msg));
+
+    alert("Booking Saved Successfully ✅");
+}
+</script>
+
+</body>
+</html>
